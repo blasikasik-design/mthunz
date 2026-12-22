@@ -164,3 +164,24 @@ test('admin API rejects requests without a bearer token', async () => {
     await new Promise((resolve, reject) => server.close(err => err ? reject(err) : resolve()));
   }
 });
+
+test('API CORS allows the current Cloudflare frontend origin', async () => {
+  const server = app.listen(0, '127.0.0.1');
+  try {
+    await new Promise(resolve => server.once('listening', resolve));
+    const baseUrl = `http://127.0.0.1:${server.address().port}`;
+    const response = await fetch(`${baseUrl}/api/signup`, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: 'https://mthunzi-creations.blessingschibwana44.workers.dev',
+        'Access-Control-Request-Method': 'POST',
+        'Access-Control-Request-Headers': 'content-type'
+      }
+    });
+
+    assert.equal(response.status, 204);
+    assert.equal(response.headers.get('access-control-allow-origin'), 'https://mthunzi-creations.blessingschibwana44.workers.dev');
+  } finally {
+    await new Promise((resolve, reject) => server.close(err => err ? reject(err) : resolve()));
+  }
+});

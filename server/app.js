@@ -10,7 +10,8 @@ const { rateLimit } = require('express-rate-limit');
 const db = require('./services/db');
 const auth = require('./services/auth');
 const settingsPath = path.join(__dirname, 'data', 'site-settings.json');
-const defaultAppOrigin = 'https://nthuzi.blessingschibwana44.workers.dev';
+const defaultAppOrigin = 'https://mthunzi-creations.blessingschibwana44.workers.dev';
+const allowedAppOrigins = [...new Set([defaultAppOrigin, process.env.CORS_ORIGIN].filter(Boolean))];
 const developmentTokenSecret = 'mthunzi-local-dev-secret';
 const tokenLifetimeMs = 8 * 60 * 60 * 1000;
 
@@ -482,7 +483,7 @@ module.exports = {
   app
 };
 
-app.use(cors({ origin: process.env.CORS_ORIGIN || defaultAppOrigin }));
+app.use(cors({ origin: allowedAppOrigins }));
 app.use(express.json({
   limit: '50mb',
   verify(req, res, buffer) {

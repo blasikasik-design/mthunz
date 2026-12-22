@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "nthuzi",
+  "name": "mthunzi-creations",
   "compatibility_date": "2026-11-08",
   "assets": {
     "directory": "./frontend"
