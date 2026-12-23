@@ -335,7 +335,7 @@ export default function AccountPage() {
       </header>
       <section className="bg-[#1d4e7f] px-6 pb-24 pt-14 text-white sm:px-[10vw] sm:pt-16">
         <p className="text-[9px] font-semibold tracking-[.2em] text-[#efc38e]">MY ACCOUNT</p>
-        <h1 className="mt-4 font-serif text-5xl leading-tight sm:text-7xl">{timeGreeting()}, <em className="text-[#efc38e]">{displayName}.</em></h1>
+        <h1 className="mt-4 break-words font-serif text-4xl leading-tight sm:text-7xl">{timeGreeting()}, <em className="text-[#efc38e]">{displayName}.</em></h1>
         <p className="mt-4 max-w-xl text-sm leading-6 text-white/75">Manage your details, saved artwork, and studio preferences.</p>
       </section>
       <section className="relative mx-auto -mt-12 grid w-[min(1180px,92%)] gap-5 md:grid-cols-[270px_minmax(0,1fr)]">
@@ -344,8 +344,8 @@ export default function AccountPage() {
             <span className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-[#2d6cbb] font-serif text-sm text-white">{user?.avatar_url ? <img className="h-full w-full object-cover" src={user.avatar_url} alt="" /> : initials}</span>
             <span className="min-w-0"><b className="block truncate text-xs">{user?.name}</b><small className="mt-1 block truncate text-[9px] text-[#817a70]">{user?.email}</small></span>
           </div>
-          <nav className="flex overflow-x-auto p-2 md:grid" aria-label="Account sections">
-            {tabs.map((item) => <button key={item} className={`flex shrink-0 items-center justify-between border-b-2 px-3 py-3 text-left text-[11px] capitalize md:border-b-0 md:border-l-[3px] ${view === item ? "border-[#2d6cbb] bg-[#f3eee5] font-semibold" : "border-transparent"}`} onClick={() => setView(item)}>{item}<span aria-hidden="true">›</span></button>)}
+          <nav className="grid grid-cols-2 gap-1 p-2 md:grid-cols-1" aria-label="Account sections">
+            {tabs.map((item) => <button key={item} className={`flex min-w-0 items-center justify-between border-l-[3px] px-3 py-3 text-left text-[11px] capitalize ${view === item ? "border-[#2d6cbb] bg-[#f3eee5] font-semibold" : "border-transparent"}`} onClick={() => setView(item)}>{item}<span aria-hidden="true">›</span></button>)}
           </nav>
           <button className="m-4 hidden w-[calc(100%-2rem)] items-center gap-2 border-t border-[#d8d0c3] py-4 text-left text-xs text-[#1f528e] md:flex" onClick={signOut}><span aria-hidden="true">↗</span> Sign out</button>
         </aside>

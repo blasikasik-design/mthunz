@@ -279,10 +279,10 @@ export function PaymentPage() {
             <h1 className="mt-3 font-serif text-5xl">Your order</h1>
             <div className="mt-8 divide-y divide-[#d6d0c6] border-y border-[#d6d0c6]">
               {cart.length ? cart.map((item) => (
-                <article className="flex gap-4 py-5" key={item.id}>
-                  <img className="size-20 bg-[#e6dfd2] object-cover" src={item.img} alt="" />
-                  <div className="flex-1"><h2 className="font-serif text-xl">{item.name}</h2><p className="mt-1 text-xs text-[#817a70]">Quantity: {item.qty}</p></div>
-                  <strong className="text-sm">{formatPrice(item.price * item.qty)}</strong>
+                <article className="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:gap-4" key={item.id}>
+                  <img className="h-40 w-full bg-[#e6dfd2] object-cover sm:size-20" src={item.img} alt="" />
+                  <div className="min-w-0 flex-1"><h2 className="break-words font-serif text-xl">{item.name}</h2><p className="mt-1 text-xs text-[#817a70]">Quantity: {item.qty}</p></div>
+                  <strong className="self-end text-sm sm:self-auto">{formatPrice(item.price * item.qty)}</strong>
                 </article>
               )) : <p className="py-8 text-sm text-[#6b655c]">Your bag is empty.</p>}
             </div>
